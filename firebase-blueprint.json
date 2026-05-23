@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "A laundry pickup and delivery booking",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Customer's full name"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer's contact number"
+        },
+        "address": {
+          "type": "string",
+          "description": "Pickup and delivery address"
+        },
+        "date": {
+          "type": "string",
+          "description": "Preferred pickup date (YYYY-MM-DD)"
+        },
+        "time": {
+          "type": "string",
+          "description": "Preferred pickup time slot"
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of selected service IDs"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "confirmed",
+            "completed",
+            "cancelled"
+          ],
+          "description": "Current status of the booking"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the booking was created"
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "address",
+        "date",
+        "time",
+        "services",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Collection of laundry bookings"
+    }
+  }
+}
